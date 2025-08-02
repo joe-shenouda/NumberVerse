@@ -1,0 +1,432 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NumberVerse - Discover Stories in Numbers</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <script type="importmap">
+      {
+        "imports": {
+          "confetti": "https://cdn.skypack.dev/canvas-confetti"
+        }
+      }
+    </script>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <i class="fas fa-calculator"></i>
+                <span>NumberVerse</span>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#explore">Explore</a></li>
+                    <li><a href="#presets">Presets</a></li>
+                    <li><a href="#api">API</a></li>
+                    <li><a href="#about">About</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container hero-content">
+            <h1>Discover Stories in Numbers</h1>
+            <p>Every number has a story to tell. Explore fascinating facts about numbers, dates, and mathematical constants.</p>
+            <div class="search-container">
+                <div class="search-box">
+                    <input type="text" id="hero-search" placeholder="Enter a number, date (month/day), or leave blank for random">
+                    <button id="hero-search-btn">Discover</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features" id="explore">
+        <div class="container">
+            <div class="section-title">
+                <h2>Explore the World of Numbers</h2>
+                <p>Discover fascinating facts about numbers through different categories</p>
+            </div>
+
+            <div class="tabs" id="explore-tabs">
+                <div class="tab active" data-tab="trivia">Trivia</div>
+                <div class="tab" data-tab="math">Math</div>
+                <div class="tab" data-tab="date">Date</div>
+                <div class="tab" data-tab="year">Year</div>
+                <div class="tab" data-tab="random">Random</div>
+            </div>
+
+            <div class="tab-content active" id="trivia">
+                <div class="fact-display" data-fact-type="trivia">
+                    <div class="fact-number"></div>
+                    <div class="fact-text">Loading a random trivia fact...</div>
+                    <div class="fact-type">Trivia</div>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <i class="fas fa-lightbulb card-icon"></i>
+                        <h3>Trivia Facts</h3>
+                        <p>Discover interesting cultural and historical facts about numbers.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="trivia">Try It</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-history card-icon"></i>
+                        <h3>Historical Numbers</h3>
+                        <p>Explore numbers that shaped history and culture.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="trivia">Explore</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-star card-icon"></i>
+                        <h3>Famous Numbers</h3>
+                        <p>Learn about numbers that appear in pop culture and media.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="trivia">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="math">
+                <div class="fact-display" data-fact-type="math">
+                    <div class="fact-number"></div>
+                    <div class="fact-text">Loading a random math fact...</div>
+                    <div class="fact-type">Math</div>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <i class="fas fa-square-root-alt card-icon"></i>
+                        <h3>Mathematical Facts</h3>
+                        <p>Discover the mathematical properties and significance of numbers.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="math">Try It</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-infinity card-icon"></i>
+                        <h3>Constants</h3>
+                        <p>Explore famous mathematical constants like Pi, e, and the Golden Ratio.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="math">Explore</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-shapes card-icon"></i>
+                        <h3>Geometry</h3>
+                        <p>Learn about numbers that define shapes and structures.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="math">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="date">
+                <div class="fact-display" data-fact-type="date">
+                    <div class="fact-number"></div>
+                    <div class="fact-text">Loading a random date fact...</div>
+                    <div class="fact-type">Date</div>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <i class="fas fa-calendar-day card-icon"></i>
+                        <h3>Historical Dates</h3>
+                        <p>Discover significant events that happened on specific dates.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="date">Try It</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-birthday-cake card-icon"></i>
+                        <h3>Birthday Facts</h3>
+                        <p>Find out what historical events happened on your birthday.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="date">Explore</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-globe-americas card-icon"></i>
+                        <h3>World Events</h3>
+                        <p>Learn about important dates in world history.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="date">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="year">
+                <div class="fact-display" data-fact-type="year">
+                    <div class="fact-number"></div>
+                    <div class="fact-text">Loading a random year fact...</div>
+                    <div class="fact-type">Year</div>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <i class="fas fa-history card-icon"></i>
+                        <h3>Year in History</h3>
+                        <p>Discover significant events that happened in specific years.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="year">Try It</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-landmark card-icon"></i>
+                        <h3>Milestones</h3>
+                        <p>Explore years that marked important milestones in human history.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="year">Explore</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-rocket card-icon"></i>
+                        <h3>Space Exploration</h3>
+                        <p>Learn about key years in space exploration and discovery.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="year">Discover</button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tab-content" id="random">
+                <div class="fact-display" data-fact-type="random">
+                    <div class="fact-number"></div>
+                    <div class="fact-text">Loading a random fact...</div>
+                    <div class="fact-type">Random</div>
+                </div>
+                <div class="cards">
+                    <div class="card">
+                        <i class="fas fa-random card-icon"></i>
+                        <h3>Random Facts</h3>
+                        <p>Get surprised with random number facts from all categories.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="random">Try It</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-dice card-icon"></i>
+                        <h3>Number of the Day</h3>
+                        <p>Discover a new random number fact every day.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="random">Explore</button>
+                    </div>
+                    <div class="card">
+                        <i class="fas fa-surprise card-icon"></i>
+                        <h3>Did You Know?</h3>
+                        <p>Amaze your friends with surprising number facts.</p>
+                        <button class="card-btn fact-trigger" data-fact-category="random">Discover</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Presets Section -->
+    <section class="presets" id="presets">
+        <div class="container">
+            <div class="section-title">
+                <h2>Number Presets</h2>
+                <p>Explore curated collections of fascinating numbers</p>
+            </div>
+
+            <div class="tabs" id="preset-tabs">
+                <div class="tab active" data-preset="famous">Famous Numbers</div>
+                <div class="tab" data-preset="math">Math Constants</div>
+                <div class="tab" data-preset="dates">Historical Dates</div>
+                <div class="tab" data-preset="science">Science</div>
+            </div>
+
+            <div class="preset-content active" id="famous">
+                <div class="preset-grid">
+                    <div class="preset-item" data-number="42" data-label="Answer to Everything">
+                        <div class="preset-number">42</div>
+                        <div class="preset-label">Answer to Everything</div>
+                    </div>
+                    <div class="preset-item" data-number="7" data-label="Lucky Number">
+                        <div class="preset-number">7</div>
+                        <div class="preset-label">Lucky Number</div>
+                    </div>
+                    <div class="preset-item" data-number="13" data-label="Unlucky Number">
+                        <div class="preset-number">13</div>
+                        <div class="preset-label">Unlucky Number</div>
+                    </div>
+                    <div class="preset-item" data-number="666" data-label="Number of the Beast">
+                        <div class="preset-number">666</div>
+                        <div class="preset-label">Number of the Beast</div>
+                    </div>
+                    <div class="preset-item" data-number="911" data-label="Emergency Number">
+                        <div class="preset-number">911</div>
+                        <div class="preset-label">Emergency Number</div>
+                    </div>
+                    <div class="preset-item" data-number="1984" data-label="Orwell's Year">
+                        <div class="preset-number">1984</div>
+                        <div class="preset-label">Orwell's Year</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preset-content" id="math">
+                <div class="preset-grid">
+                    <div class="preset-item" data-number="3.14159265359" data-label="Pi">
+                        <div class="preset-number">π</div>
+                        <div class="preset-label">Pi</div>
+                    </div>
+                    <div class="preset-item" data-number="2.71828" data-label="Euler's Number">
+                        <div class="preset-number">e</div>
+                        <div class="preset-label">Euler's Number</div>
+                    </div>
+                    <div class="preset-item" data-number="1.61803" data-label="Golden Ratio">
+                        <div class="preset-number">φ</div>
+                        <div class="preset-label">Golden Ratio</div>
+                    </div>
+                    <div class="preset-item" data-number="1.41421" data-label="Pythagoras' Constant">
+                        <div class="preset-number">√2</div>
+                        <div class="preset-label">Pythagoras' Constant</div>
+                    </div>
+                    <div class="preset-item" data-number="0.57721" data-label="Euler-Mascheroni">
+                        <div class="preset-number">γ</div>
+                        <div class="preset-label">Euler-Mascheroni</div>
+                    </div>
+                    <div class="preset-item" data-number="6.02214076e23" data-label="Avogadro's Number">
+                        <div class="preset-number">NA</div>
+                        <div class="preset-label">Avogadro's Number</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preset-content" id="dates">
+                <div class="preset-grid">
+                    <div class="preset-item" data-number="7/4" data-label="US Independence">
+                        <div class="preset-number">7/4</div>
+                        <div class="preset-label">US Independence</div>
+                    </div>
+                    <div class="preset-item" data-number="12/25" data-label="Christmas">
+                        <div class="preset-number">12/25</div>
+                        <div class="preset-label">Christmas</div>
+                    </div>
+                    <div class="preset-item" data-number="1/1" data-label="New Year's Day">
+                        <div class="preset-number">1/1</div>
+                        <div class="preset-label">New Year's Day</div>
+                    </div>
+                    <div class="preset-item" data-number="7/20" data-label="Moon Landing">
+                        <div class="preset-number">7/20</div>
+                        <div class="preset-label">Moon Landing</div>
+                    </div>
+                    <div class="preset-item" data-number="11/11" data-label="Armistice Day">
+                        <div class="preset-number">11/11</div>
+                        <div class="preset-label">Armistice Day</div>
+                    </div>
+                    <div class="preset-item" data-number="2/14" data-label="Valentine's Day">
+                        <div class="preset-number">2/14</div>
+                        <div class="preset-label">Valentine's Day</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preset-content" id="science">
+                <div class="preset-grid">
+                    <div class="preset-item" data-number="299792458" data-label="Speed of Light">
+                        <div class="preset-number">c</div>
+                        <div class="preset-label">Speed of Light</div>
+                    </div>
+                    <div class="preset-item" data-number="6.67430e-11" data-label="Gravitational Constant">
+                        <div class="preset-number">G</div>
+                        <div class="preset-label">Gravitational Constant</div>
+                    </div>
+                    <div class="preset-item" data-number="1.602176634e-19" data-label="Elementary Charge">
+                        <div class="preset-number">e</div>
+                        <div class="preset-label">Elementary Charge</div>
+                    </div>
+                    <div class="preset-item" data-number="9.80665" data-label="Earth Gravity">
+                        <div class="preset-number">g</div>
+                        <div class="preset-label">Earth Gravity</div>
+                    </div>
+                    <div class="preset-item" data-number="137.035999084" data-label="Fine Structure">
+                        <div class="preset-number">α</div>
+                        <div class="preset-label">Fine Structure</div>
+                    </div>
+                    <div class="preset-item" data-number="273.15" data-label="Absolute Zero">
+                        <div class="preset-number">0°C</div>
+                        <div class="preset-label">Absolute Zero</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="fact-display" id="preset-fact" style="display: none;">
+                <div class="fact-number" id="preset-fact-number"></div>
+                <div class="fact-text" id="preset-fact-text"></div>
+                <div class="fact-type" id="preset-fact-type"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- API Section -->
+    <section class="api-section" id="api">
+        <div class="container">
+            <div class="section-title">
+                <h2>Numbers API</h2>
+                <p>Integrate fascinating number facts into your applications</p>
+            </div>
+
+            <div class="cards">
+                <div class="card">
+                    <i class="fas fa-code card-icon"></i>
+                    <h3>Simple REST API</h3>
+                    <p>Easy-to-use RESTful API with JSON and text responses.</p>
+                    <a href="http://numbersapi.com/" target="_blank" class="card-btn">Documentation</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-plug card-icon"></i>
+                    <h3>Multiple Formats</h3>
+                    <p>Support for JSON, JSONP, and plain text responses.</p>
+                    <a href="http://numbersapi.com/" target="_blank" class="card-btn">Examples</a>
+                </div>
+                <div class="card">
+                    <i class="fas fa-magic card-icon"></i>
+                    <h3>Flexible Options</h3>
+                    <p>Customize responses with fragments, default messages, and more.</p>
+                    <a href="http://numbersapi.com/" target="_blank" class="card-btn">Try It</a>
+                </div>
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn">Copy</button>
+                <pre>$.get('http://numbersapi.com/1337/trivia?notfound=floor&fragment', function(data) {
+    $('#number').text(data);
+});</pre>
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn">Copy</button>
+                <pre>fetch('http://numbersapi.com/42/math?json')
+    .then(response => response.json())
+    .then(data => console.log(data.text));</pre>
+            </div>
+
+            <div class="code-block">
+                <button class="copy-btn">Copy</button>
+                <pre>&lt;script src="http://numbersapi.com/2012/year?write&fragment"&gt;&lt;/script&gt;</pre>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="about">
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">
+                        <i class="fas fa-calculator"></i> NumberVerse
+                    </div>
+                    <p>Discovering stories in numbers since 2023</p>
+                </div>
+                <div>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#explore">Explore</a></li>
+                        <li><a href="#presets">Presets</a></li>
+                        <li><a href="#api">API</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="social-links">
+                <a href="#"><i class="fab fa-twitter"></i></a>
+                <a href="#"><i class="fab fa-facebook"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+                <a href="#"><i class="fab fa-github"></i></a>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 NumberVerse. All rights reserved. Powered by NumbersAPI.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script type="module" src="script.js"></script>
+</body>
+</html>
